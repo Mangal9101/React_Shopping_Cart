@@ -3,26 +3,42 @@ import { initialProducts } from '../data/product'
 import { Tag } from 'lucide-react'
 
 const availableCategories = [
-  "All", ...new Set(initialProducts.map(p => p.category))
+  "All",
+  ...new Set(initialProducts.map(p => p.category))
 ];
 
-const CategoryFilter = ({selectedCategory, setSelectedCategory}) => {
+const CategoryFilter = ({ selectedCategory, setSelectedCategory }) => {
   return (
-    <>
-      <div className='flex flex-wrap gap-3 border-b border-gray-800 pb-6'>
-        <Tag className='w-5 h-5 text-orange-500 mt-2 mr-2 hidden sm:block' />
-        {availableCategories.map((category) => (
-          <button key={category} 
-            onClick={() => setSelectedCategory(category)}
-            className={`px-5 py-2 text-sm font-bold rounded-full transition duration-200 shadow-md ${
-            selectedCategory === category ?'bg-orange-600 text-white shadow-orange-800/50' 
-            : 'bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-orange-400 border border-gray-700'}`}>
-           {category}
-          </button>
-        ))}
-      </div> 
-    </>
+    <div className="mb-6">
+
+      {/* Wrapper */}
+      <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-3 border-b border-gray-800">
+
+        {/* Icon */}
+        <Tag className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500 flex-shrink-0 hidden sm:block" />
+
+        {/* Categories */}
+        <div className="flex gap-2 sm:gap-3 whitespace-nowrap">
+
+          {availableCategories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold rounded-full transition duration-200 shadow-sm flex-shrink-0 ${
+                selectedCategory === category
+                  ? 'bg-orange-600 text-white shadow-orange-800/40'
+                  : 'bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-orange-400 border border-gray-700'
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+
+        </div>
+      </div>
+
+    </div>
   )
 }
- 
+
 export default CategoryFilter

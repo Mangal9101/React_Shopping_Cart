@@ -7,28 +7,43 @@ const Navbar = () => {
   const { cartCount } = useCart();
 
   return (
-    <>
-      <header className='sticky z-50 top-0 bg-gray-950/95 backdrop-blur-md text-white shadow-2xl shadow-gray-900/70 border-b border-orange-900'>
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to={'/'}>
-            <div className="flex items-center space-x-3 cursor-pointer">
-              <House className='w-8 h-8 text-orange-400 drop-shadow-lg' />
-              <h1 className='text-3xl font-extrabold tracking-widest uppercase'>MANGAL <span className='text-orange-400'>STORE</span></h1>
-            </div>
+    <header className="sticky top-0 z-50 bg-gray-950/95 backdrop-blur-md text-white border-b border-orange-900 shadow-lg">
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+
+        {/* Logo */}
+        <Link to="/">
+          <div className="flex items-center gap-2 sm:gap-3 cursor-pointer">
+
+            <House className="w-6 h-6 sm:w-7 sm:h-7 text-orange-400" />
+
+            <h1 className="text-lg sm:text-xl md:text-2xl font-bold tracking-wide uppercase">
+              MANGAL <span className="text-orange-400">STORE</span>
+            </h1>
+
+          </div>
+        </Link>
+
+        {/* Cart */}
+        <nav className="flex items-center">
+
+          <Link
+            to="/cart"
+            className="relative p-2 sm:p-3 bg-orange-500/10 rounded-lg sm:rounded-xl hover:bg-orange-500/20 transition border border-orange-400/40"
+          >
+            <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-orange-400" />
+
+            {cartCount > 0 && (
+              <span className="absolute top-0 right-0 flex items-center justify-center min-w-[16px] h-[16px] px-1 text-[10px] font-bold text-white translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">
+                {cartCount}
+              </span>
+            )}
           </Link>
 
-          <nav className='flex items-center space-x-6'>
-            <Link to={'/cart'}
-              className='relative p-3 bg-oraange-500/10 rounded-xl hover:bg-orange-500/20 transition duration-200 border border-orange-400/50 shadow-lg cursor-pointer'>
-              <ShoppingCart className='w-5 h-5 text-orange-400' />
-              {cartCount > 0 && <span className="absolute top-0 right-0 flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">
-                {cartCount}
-              </span>}
-            </Link>
-          </nav>
-        </div>
-      </header>
-    </>
+        </nav>
+
+      </div>
+    </header>
   )
 }
 

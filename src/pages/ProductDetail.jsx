@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
-
-import { Link } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { ChevronLeft, Tag, Zap, ShoppingCart } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { initialProducts } from '../data/product'
@@ -15,68 +13,98 @@ const ProductDetail = () => {
     const found = initialProducts.find((data) => data.id == id);
     setProduct(found);
   }, [id]);
-  return (
-    <>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 bg-gray-900 min-h-screen rounded-2xl shadow-xl mt-24 mb-10 p-6 md:p-10 border border-gray-800">
 
-        <Link to={'/'}>
-          <button className='cursor-pointer flex items-center text-gray-400 hover:text-orange-400 transition duration-200 mb-8 font-medium text-base'>
-            <ChevronLeft className='w-5 h-5 mr-2 text-orange-400' />
-            <span>Back to All Products</span>
-          </button>
+  if (!product) {
+    return <h1 className="text-white text-center mt-10">Loading...</h1>;
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+      <div className="bg-gray-900 rounded-2xl shadow-xl p-5 sm:p-7 md:p-10 border border-gray-800">
+
+        {/* Back */}
+        <Link to="/" className="flex items-center text-gray-400 hover:text-orange-400 mb-6 text-sm sm:text-base">
+          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-1" />
+          Back to Products
         </Link>
 
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-1'>
-          <div className='w-full'>
-            <img src={product?.image} alt={product?.name} className='w-[400px] h-[400px] rounded-2xl shadow-lg shadow-gray-900/50 object-cover border-4 border-gray-800' />
+        {/* Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10">
+
+          {/* Image */}
+          <div className="flex justify-center">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full max-w-xs sm:max-w-sm md:max-w-md h-[250px] sm:h-[300px] md:h-[350px] object-cover rounded-xl border border-gray-800"
+            />
           </div>
 
-          <div className='flex flex-col justify-between'>
+          {/* Content */}
+          <div className="flex flex-col justify-between">
+
             <div>
-              <h1 className='text-3xl font-extrabold text-white mb-4'>{product?.name}</h1>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">
+                {product.name}
+              </h1>
+
+              <p className="text-2xl sm:text-3xl font-bold text-orange-400 mb-4">
+                ₹{product.price.toFixed(2)}
+              </p>
+
+              {/* Overview */}
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-200 mb-2 flex items-center gap-2 border-b border-gray-700 pb-2">
+                <Tag className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500" />
+                Product Overview
+              </h2>
+
+              <p className="text-sm sm:text-base text-gray-400 mb-4 leading-relaxed">
+                {product.description}
+              </p>
+
+              {/* Features */}
+              <ul className="space-y-2 text-gray-300 p-3 sm:p-4 bg-gray-800 rounded-lg border border-gray-700 text-sm sm:text-base">
+                <li className="flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-orange-500" />
+                  High-quality materials
+                </li>
+                <li className="flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-orange-500" />
+                  1-year warranty
+                </li>
+                <li className="flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-orange-500" />
+                  Fast shipping available
+                </li>
+              </ul>
             </div>
 
-            <p className='text-3xl font-extrabold text-orange-400 mb-4'> &#8377; {product?.price.toFixed(2)} </p>
+            {/* Buttons */}
+            <div className="mt-6 flex flex-col gap-3">
 
-            <h2 className='text-xl font-bold text-gray-200 mb-2 border-b border-e-orange-900/50 pb-2 flex items-center space-x-2'>
-              <Tag className='w-5 h-5 text-orange-500 inline-block mr-2' />
-              <span>Product Overview</span>
-            </h2>
-
-            <p className='text-gray-500 text-lg leading-relaxed mb-3'>{product?.description}</p>
-
-            <ul className='space-y-3 text-gray-300 p-4 bg-gray-800 rounded-xl border border-gray-700 '>
-              <li className='flex items-center space-x-3 text-md '>
-                <Zap className='w-5 h-5 text-orange-500' />
-                <span>High-Quality, Professional Grade Materials</span>
-              </li>
-
-              <li className='flex items-center space-x-3 text-md '>
-                <Zap className='w-5 h-5 text-orange-500' />
-                <span>Comprehensive 1-Year Manufacturer Warranty</span>
-              </li>
-
-              <li className='flex items-center space-x-3 text-md '>
-                <Zap className='w-5 h-5 text-orange-500' />
-                <span>Immediate Shipping For In-Stock Items</span>
-              </li>
-            </ul>
-
-            <div className='mt-5 space-y-4 flex justify-center items-center flex-col'>
-              <button onClick={() => addToCart(product)}
-                className=' w-full py-3 bg-orange-600 text-white font-semibold rounded-full shadow-lg shadow-orange-800/50 cursor-pointer hover:bg-orange-700 transition duration-300 flex items-center justify-center space-x-2 transform hover:ring-4 hover:ring-orange-500/30 uppercase tracking-wider'>
-                <ShoppingCart className='w-5 h-5 text-orange-400' />
-                <span>Add to Cart</span>
+              <button
+                onClick={() => addToCart(product)}
+                className="w-full py-2.5 sm:py-3 bg-orange-600 text-white font-semibold rounded-full hover:bg-orange-700 transition flex items-center justify-center gap-2 text-sm sm:text-base"
+              >
+                <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
+                Add to Cart
               </button>
 
-              <Link to={'/'} className=' w-full py-3 border-1 border-orange-600 text-orange-400 font-semibold rounded-full shadow-lg  cursor-pointer hover:bg-orange-900/50 transition duration-300 flex items-center justify-center space-x-2 transform hover:ring-4 hover:ring-orange-500/30 uppercase tracking-wider'>
+              <Link
+                to="/"
+                className="w-full py-2.5 sm:py-3 border border-orange-600 text-orange-400 font-semibold rounded-full hover:bg-orange-900/30 transition flex items-center justify-center text-sm sm:text-base"
+              >
                 Keep Shopping
               </Link>
+
             </div>
+
           </div>
         </div>
+
       </div>
-    </>
+    </div>
   )
 }
 
